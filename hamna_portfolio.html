@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hamna Arshad — Reflective Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f9f8f6;
+    --light-gray: #f2f1ef;
+    --mid-gray: #e0ddd8;
+    --text-primary: #1a1814;
+    --text-secondary: #5c5751;
+    --text-muted: #9b9690;
+    --accent: #2d6a4f;
+    --accent-light: #d8ede4;
+    --accent-mid: #52b788;
+    --gold: #c9a84c;
+    --gold-light: #f5edd8;
+    --border: #e8e5e0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--text-secondary);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    background: linear-gradient(135deg, var(--white) 0%, var(--off-white) 50%, var(--accent-light) 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(82,183,136,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-text { animation: fadeUp 0.9s ease both; }
+  .hero-eyebrow {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 28px; height: 2px; background: var(--accent);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--text-primary); margin-bottom: 1.2rem;
+  }
+  h1 span { color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--text-secondary);
+    max-width: 420px; margin-bottom: 2.2rem; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 0.8rem 2rem; border-radius: 6px;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; transition: all 0.25s;
+    border: 2px solid var(--accent);
+  }
+  .btn-primary:hover { background: #235940; border-color: #235940; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--accent);
+    padding: 0.8rem 2rem; border-radius: 6px;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; transition: all 0.25s;
+    border: 2px solid var(--accent);
+  }
+  .btn-outline:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  /* hero card */
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.07);
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+  .profile-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: white;
+    margin-bottom: 1.2rem;
+  }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 600; margin-bottom: 0.3rem;
+  }
+  .card-role { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.4rem; }
+  .card-contact { display: flex; flex-direction: column; gap: 0.65rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.85rem; color: var(--text-secondary);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--accent); }
+  .contact-icon {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--accent-light); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 0.85rem; flex-shrink: 0;
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700; margin-bottom: 1rem;
+  }
+  .section-intro {
+    font-size: 1rem; color: var(--text-secondary);
+    max-width: 600px; margin-bottom: 3rem; font-weight: 300; line-height: 1.8;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--off-white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .about-text p {
+    font-size: 1rem; color: var(--text-secondary);
+    margin-bottom: 1.2rem; font-weight: 300; line-height: 1.9;
+  }
+  .about-text p strong { color: var(--text-primary); font-weight: 500; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .skill-tag {
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 0.8rem; font-weight: 500;
+    border: 1px solid rgba(45,106,79,0.2);
+  }
+
+  /* education */
+  .edu-timeline { display: flex; flex-direction: column; gap: 1.2rem; }
+  .edu-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.4rem 1.6rem;
+    border-left: 4px solid var(--accent);
+    transition: box-shadow 0.25s;
+  }
+  .edu-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.07); }
+  .edu-inst { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .edu-degree { font-size: 0.88rem; color: var(--text-secondary); }
+  .edu-year { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; }
+  .edu-badge {
+    display: inline-block; margin-top: 0.5rem;
+    background: var(--gold-light); color: var(--gold);
+    font-size: 0.73rem; font-weight: 500; padding: 0.2rem 0.7rem;
+    border-radius: 100px; border: 1px solid rgba(201,168,76,0.25);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.8rem;
+    transition: all 0.3s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-mid));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { box-shadow: 0 16px 45px rgba(0,0,0,0.09); transform: translateY(-3px); }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .project-desc { font-size: 0.87rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.2rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.73rem; padding: 0.2rem 0.65rem;
+    border-radius: 100px; background: var(--light-gray);
+    color: var(--text-muted); font-weight: 500;
+  }
+
+  /* ── REFLECTION ── */
+  #reflection { background: var(--off-white); }
+  .reflection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .reflection-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    transition: box-shadow 0.25s;
+  }
+  .reflection-card:hover { box-shadow: 0 12px 35px rgba(0,0,0,0.08); }
+  .refl-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--accent-light); line-height: 1; margin-bottom: 0.8rem;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+  .refl-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.7rem; }
+  .refl-body { font-size: 0.87rem; color: var(--text-secondary); line-height: 1.8; }
+
+  /* ── CPP SECTION ── */
+  #cpp { background: var(--white); }
+  .cpp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .cpp-card {
+    background: var(--off-white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+  }
+  .cpp-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 1rem; }
+  .cpp-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .cpp-card ul li {
+    font-size: 0.88rem; color: var(--text-secondary);
+    padding-left: 1.2rem; position: relative;
+  }
+  .cpp-card ul li::before {
+    content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, var(--accent) 0%, #1b4d38 100%);
+    color: white;
+  }
+  #contact .section-label { color: var(--accent-mid); }
+  #contact .section-title { color: white; }
+  #contact .section-intro { color: rgba(255,255,255,0.75); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px; padding: 1rem 1.5rem;
+    text-decoration: none; color: white;
+    font-size: 0.9rem; font-weight: 400;
+    transition: all 0.25s; min-width: 220px;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+  .contact-link-icon { font-size: 1.2rem; }
+  .contact-link-label { font-size: 0.72rem; color: rgba(255,255,255,0.6); display: block; }
+  .contact-link-val { font-weight: 500; }
+
+  /* footer */
+  footer {
+    background: var(--text-primary); color: var(--text-muted);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.82rem; letter-spacing: 0.04em;
+  }
+  footer span { color: var(--accent-mid); }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* responsive */
+  @media (max-width: 768px) {
+    .hero-inner, .about-grid, .cpp-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    h1 { font-size: 2.4rem; }
+    section { padding: 60px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Hamna Arshad</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#reflection">Reflections</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">BS Computer Science · FJWU · Pakistan</p>
+      <h1>Hi, I'm <span>Hamna</span><br/>Arshad.</h1>
+      <p class="hero-desc">
+        A Computer Science student at Fatima Jinnah Women University, building software that solves real problems — from distributed computing to AI-powered systems.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Projects</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="profile-avatar">HA</div>
+      <div class="card-name">Hamna Arshad</div>
+      <div class="card-role">BS Computer Science · FJWU · 2023–2027</div>
+      <hr class="divider"/>
+      <div class="card-contact">
+        <a class="contact-item" href="mailto:hamnaarshad1508@gmail.com">
+          <span class="contact-icon">✉</span>
+          hamnaarshad1508@gmail.com
+        </a>
+        <a class="contact-item" href="tel:+92">
+          <span class="contact-icon">📱</span>
+          Available via Email / LinkedIn
+        </a>
+        <a class="contact-item" href="https://github.com/Hamnacoder" target="_blank">
+          <span class="contact-icon">⌥</span>
+          github.com/Hamnacoder
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/hamna-arshad-b72146301/" target="_blank">
+          <span class="contact-icon">in</span>
+          linkedin.com/in/hamna-arshad
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I am <strong>Hamna Arshad</strong>, a passionate Computer Science student currently in my third year at Fatima Jinnah Women University (FJWU), Rawalpindi (2023–2027). My journey in technology is driven by curiosity and a desire to build systems that make a meaningful impact.
+        </p>
+        <p>
+          Through my academic journey and self-directed projects, I have developed hands-on experience in <strong>distributed computing, database management, data structures & algorithms, AI systems, hardware description languages</strong>, and compiler design. Each project has sharpened both my technical skills and my ability to communicate ideas professionally.
+        </p>
+        <p>
+          This portfolio is my reflective space — documenting not just what I have built, but <strong>how I have grown</strong> as a developer, a problem solver, and a professional in the field of computing.
+        </p>
+        <div class="skills-grid">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Verilog</span>
+          <span class="skill-tag">Dask</span>
+          <span class="skill-tag">Data Structures</span>
+          <span class="skill-tag">AI/ML</span>
+          <span class="skill-tag">DBMS</span>
+          <span class="skill-tag">Git & GitHub</span>
+        </div>
+      </div>
+
+      <div class="edu-timeline reveal">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin-bottom:1.2rem;">Education</h3>
+        <div class="edu-card">
+          <div class="edu-inst">Fatima Jinnah Women University (FJWU)</div>
+          <div class="edu-degree">BS Computer Science</div>
+          <div class="edu-year">2023 – 2027 · Rawalpindi, Pakistan</div>
+          <span class="edu-badge">Currently Enrolled</span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-inst">Harvard College of Commerce & Science (HCCS)</div>
+          <div class="edu-degree">ICS — Classes 11 & 12 (Intermediate)</div>
+          <div class="edu-year">Intermediate in Computer Science</div>
+          <span class="edu-badge">Completed</span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-inst">Pakistan National School System</div>
+          <div class="edu-degree">Matriculation (Class 10)</div>
+          <div class="edu-year">SSC — Science Group</div>
+          <span class="edu-badge">Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">Technical Work</p>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-intro">A collection of projects developed throughout my academic journey — each representing a distinct learning experience and technical challenge.</p>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-icon">⚡</div>
+        <div class="project-name">Parallel Distributed Computing with Dask</div>
+        <div class="project-desc">Designed and implemented a parallel computing solution using the Dask framework, exploring distributed task scheduling, lazy evaluation, and performance optimization across large datasets.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Dask</span><span class="tag">Distributed Systems</span><span class="tag">Parallel Computing</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🗄</div>
+        <div class="project-name">Library Management System with DBMS</div>
+        <div class="project-desc">Built a full-featured library management system with optimized database design, ER diagrams, normalization, and SQL queries for managing books, members, and transactions efficiently.</div>
+        <div class="project-tags">
+          <span class="tag">SQL</span><span class="tag">DBMS</span><span class="tag">ER Diagrams</span><span class="tag">Normalization</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🧩</div>
+        <div class="project-name">Data Structures & Algorithms — Knight's Traversal</div>
+        <div class="project-desc">Implemented the Knight's Tour problem using advanced graph traversal algorithms (BFS/DFS, Warnsdorff's heuristic), analyzing time and space complexity across different board configurations.</div>
+        <div class="project-tags">
+          <span class="tag">C++</span><span class="tag">Algorithms</span><span class="tag">Graph Theory</span><span class="tag">Heuristics</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🔥</div>
+        <div class="project-name">Smoke & Fire Detection System</div>
+        <div class="project-desc">Developed a computer-vision-based fire and smoke detection system using image processing techniques, capable of real-time alert generation for safety-critical environments.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Image Processing</span><span class="tag">Safety Systems</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">⚙</div>
+        <div class="project-name">Lexical Analyzer</div>
+        <div class="project-desc">Created a lexical analyzer (scanner) as part of a compiler front-end, implementing tokenization, symbol table management, and error detection for a subset of a programming language.</div>
+        <div class="project-tags">
+          <span class="tag">Compiler Design</span><span class="tag">Tokenization</span><span class="tag">C/C++</span><span class="tag">Automata Theory</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🗳</div>
+        <div class="project-name">Electronic Voting Machine (Verilog)</div>
+        <div class="project-desc">Designed a hardware-level electronic voting machine using Verilog HDL, implementing finite state machines, vote counting logic, and display output on FPGA simulation tools.</div>
+        <div class="project-tags">
+          <span class="tag">Verilog</span><span class="tag">Digital Logic</span><span class="tag">FSM</span><span class="tag">FPGA</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🤖</div>
+        <div class="project-name">Artificial Intelligence Project</div>
+        <div class="project-desc">Explored AI concepts including search algorithms, knowledge representation, and machine learning fundamentals, applying them to build an intelligent problem-solving agent.</div>
+        <div class="project-tags">
+          <span class="tag">AI</span><span class="tag">Python</span><span class="tag">Search Algorithms</span><span class="tag">ML Basics</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:2rem; text-align:center;">
+      <a href="https://github.com/Hamnacoder" target="_blank" class="btn-primary">View All on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTIONS -->
+<section id="reflection">
+  <div class="section-inner">
+    <p class="section-label">Capstone & Professional Practices</p>
+    <h2 class="section-title">Reflective Journal</h2>
+    <p class="section-intro">This reflective portfolio documents my growth as a computing professional — the skills I have developed, challenges I have faced, and the lessons that have shaped my professional identity.</p>
+
+    <div class="reflection-grid">
+      <div class="reflection-card reveal">
+        <div class="refl-num">01</div>
+        <div class="refl-title">Technical Growth & Skill Development</div>
+        <div class="refl-body">From writing my first SQL query to designing distributed systems with Dask, each project pushed me beyond my comfort zone. I learned that mastering fundamentals — algorithms, data structures, logic design — is what makes complex problems approachable. Every bug fixed became a lesson in persistence.</div>
+      </div>
+
+      <div class="reflection-card reveal">
+        <div class="refl-num">02</div>
+        <div class="refl-title">Professional Communication & Documentation</div>
+        <div class="refl-body">The Capstone and Professional Practices course taught me that technical ability alone is not enough. Writing clear project reports, presenting findings, and using version control through GitHub are skills that separate good developers from great professionals.</div>
+      </div>
+
+      <div class="reflection-card reveal">
+        <div class="refl-num">03</div>
+        <div class="refl-title">Problem-Solving Under Constraints</div>
+        <div class="refl-body">Working on the Knight's Tour and Lexical Analyzer required me to think algorithmically under academic and time constraints. I reflected on how real-world software development often involves trade-offs between efficiency, readability, and deadlines.</div>
+      </div>
+
+      <div class="reflection-card reveal">
+        <div class="refl-num">04</div>
+        <div class="refl-title">Interdisciplinary Thinking</div>
+        <div class="refl-body">The Electronic Voting Machine project bridged hardware and software. It reinforced that Computer Science is not siloed — great solutions emerge when you understand both layers. This cross-disciplinary perspective now guides how I approach every problem.</div>
+      </div>
+
+      <div class="reflection-card reveal">
+        <div class="refl-num">05</div>
+        <div class="refl-title">Ethics & Social Responsibility</div>
+        <div class="refl-body">Designing systems like fire detection and voting machines made me think deeply about the responsibility engineers carry. These are not just code — they affect real lives. I reflect on always building with integrity, accessibility, and safety as non-negotiable priorities.</div>
+      </div>
+
+      <div class="reflection-card reveal">
+        <div class="refl-num">06</div>
+        <div class="refl-title">Goals & Future Vision</div>
+        <div class="refl-body">I aim to become a software engineer who contributes to meaningful, large-scale systems. This portfolio marks my commitment to continuous learning. My next steps include deepening my expertise in AI/ML, contributing to open-source, and building solutions that matter for Pakistan and beyond.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-intro">I am open to academic collaborations, internship opportunities, and connecting with fellow tech enthusiasts. Feel free to reach out through any of the channels below.</p>
+
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:hamnaarshad1508@gmail.com">
+        <span class="contact-link-icon">✉</span>
+        <span>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-val">hamnaarshad1508@gmail.com</span>
+        </span>
+      </a>
+      <a class="contact-link" href="https://github.com/Hamnacoder?tab=overview&from=2026-04-01&to=2026-04-30" target="_blank">
+        <span class="contact-link-icon">⌥</span>
+        <span>
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-val">github.com/Hamnacoder</span>
+        </span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/hamna-arshad-b72146301/" target="_blank">
+        <span class="contact-link-icon">in</span>
+        <span>
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-val">hamna-arshad-b72146301</span>
+        </span>
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-icon">🎓</span>
+        <span>
+          <span class="contact-link-label">University</span>
+          <span class="contact-link-val">FJWU, Rawalpindi · 2023–2027</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 <span>Hamna Arshad</span> · BS Computer Science · Fatima Jinnah Women University · Rawalpindi, Pakistan</p>
+  <p style="margin-top:0.4rem; font-size:0.75rem;">Reflective Portfolio — Capstone & Professional Practices</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
